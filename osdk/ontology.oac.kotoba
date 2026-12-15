@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-1101
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.spiritsdistillingplantops.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-1101")
+  (:iri-base "https://itonami.cloud/ns/spirits-distilling-plant-ops#")
+
+  (class :spirits-distilling-plant-ops/DistillationBatch
+    (:extends [:kotoba/Resource])
+    (:implements [:spirits-distilling-plant-ops/DomainGovernedArtifact])
+    (:primary-key :spirits-distilling-plant-ops/batchId)
+    (:required [:spirits-distilling-plant-ops/batchId :spirits-distilling-plant-ops/batchName :spirits-distilling-plant-ops/spiritType :spirits-distilling-plant-ops/productionDate :spirits-distilling-plant-ops/currentPhase :spirits-distilling-plant-ops/volumeLiters :spirits-distilling-plant-ops/isGovernorApproved])
+    (:invariant "Every action on a DistillationBatch must be gated by the spirits-distilling-governor; the advisor LLM may draft but never dispatch directly.")
+    (:meaning "independent-governor"))
+
+  (class :spirits-distilling-plant-ops/QualityCheckRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:spirits-distilling-plant-ops/DomainGovernedArtifact])
+    (:primary-key :spirits-distilling-plant-ops/checkId)
+    (:required [:spirits-distilling-plant-ops/checkId :spirits-distilling-plant-ops/inspectorName :spirits-distilling-plant-ops/checkTimestamp :spirits-distilling-plant-ops/passRate :spirits-distilling-plant-ops/defectCount :spirits-distilling-plant-ops/notes :spirits-distilling-plant-ops/batchId])
+    (:invariant "A batch must traverse phases in strict order: batch-receipt → quality-check → distillation-log → proof-verification → tax-mark-application →")
+    (:meaning "state-machine"))
+
+  (class :spirits-distilling-plant-ops/ExciseTaxStatement
+    (:extends [:kotoba/Resource])
+    (:implements [:spirits-distilling-plant-ops/DomainGovernedArtifact])
+    (:primary-key :spirits-distilling-plant-ops/statementId)
+    (:required [:spirits-distilling-plant-ops/statementId :spirits-distilling-plant-ops/proofAbvPercent :spirits-distilling-plant-ops/ageStatementMonths :spirits-distilling-plant-ops/taxAmount :spirits-distilling-plant-ops/signOffOperator :spirits-distilling-plant-ops/signOffTimestamp :spirits-distilling-plant-ops/isCompliant :spirits-distilling-plant-ops/batchId])
+    (:invariant "No shipment may be dispatched unless all linked ExciseTaxStatements have isCompliant=true and signOffOperator is non-null.")
+    (:meaning "compliance-boundary"))
+
+  (class :spirits-distilling-plant-ops/TaxMarkApplication
+    (:extends [:kotoba/Resource])
+    (:implements [:spirits-distilling-plant-ops/DomainGovernedArtifact])
+    (:primary-key :spirits-distilling-plant-ops/markId)
+    (:required [:spirits-distilling-plant-ops/markId :spirits-distilling-plant-ops/markCode :spirits-distilling-plant-ops/applicationDate :spirits-distilling-plant-ops/regulatoryBody :spirits-distilling-plant-ops/isValid :spirits-distilling-plant-ops/statementId])
+    (:invariant "Quality checks, excise statements, and label approvals require a named plant operator; automated approval is prohibited.")
+    (:meaning "human-authority"))
+
+  (class :spirits-distilling-plant-ops/LabelApproval
+    (:extends [:kotoba/Resource])
+    (:implements [:spirits-distilling-plant-ops/DomainGovernedArtifact])
+    (:primary-key :spirits-distilling-plant-ops/approvalId)
+    (:required [:spirits-distilling-plant-ops/approvalId :spirits-distilling-plant-ops/labelText :spirits-distilling-plant-ops/approverName :spirits-distilling-plant-ops/approvalTimestamp :spirits-distilling-plant-ops/isRejected :spirits-distilling-plant-ops/statementId])
+    (:invariant "All state transitions and sign-offs are recorded in the append-only audit ledger (distilling.store/ledger); entries are immutable once writt")
+    (:meaning "append-only-record"))
+
+  (class :spirits-distilling-plant-ops/ShipmentRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:spirits-distilling-plant-ops/DomainGovernedArtifact])
+    (:primary-key :spirits-distilling-plant-ops/shipmentId)
+    (:required [:spirits-distilling-plant-ops/shipmentId :spirits-distilling-plant-ops/destination :spirits-distilling-plant-ops/carrierName :spirits-distilling-plant-ops/shipDate :spirits-distilling-plant-ops/totalBottles :spirits-distilling-plant-ops/isDelivered :spirits-distilling-plant-ops/batchId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Final shipment record for a completed distillation batch."))
+
+  (relation :spirits-distilling-plant-ops/batchQualityChecks
+    (:from :spirits-distilling-plant-ops/DistillationBatch)
+    (:to :spirits-distilling-plant-ops/QualityCheckRecord)
+    (:foreign-key :spirits-distilling-plant-ops/batchId))
+
+  (relation :spirits-distilling-plant-ops/batchExciseStatements
+    (:from :spirits-distilling-plant-ops/DistillationBatch)
+    (:to :spirits-distilling-plant-ops/ExciseTaxStatement)
+    (:foreign-key :spirits-distilling-plant-ops/batchId))
+
+  (relation :spirits-distilling-plant-ops/statementTaxMarks
+    (:from :spirits-distilling-plant-ops/ExciseTaxStatement)
+    (:to :spirits-distilling-plant-ops/TaxMarkApplication)
+    (:foreign-key :spirits-distilling-plant-ops/statementId))
+
+  (relation :spirits-distilling-plant-ops/statementLabelApprovals
+    (:from :spirits-distilling-plant-ops/ExciseTaxStatement)
+    (:to :spirits-distilling-plant-ops/LabelApproval)
+    (:foreign-key :spirits-distilling-plant-ops/statementId))
+
+  (relation :spirits-distilling-plant-ops/batchShipments
+    (:from :spirits-distilling-plant-ops/DistillationBatch)
+    (:to :spirits-distilling-plant-ops/ShipmentRecord)
+    (:foreign-key :spirits-distilling-plant-ops/batchId))
+
+  (action :spirits-distilling-plant-ops/advance-batch-phase
+    (:target :spirits-distilling-plant-ops/DistillationBatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Advance a distillation batch to the next lifecycle phase, gated by the spirits-distilling-governor."))
+
+  (action :spirits-distilling-plant-ops/record-quality-check
+    (:target :spirits-distilling-plant-ops/QualityCheckRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Log a new quality inspection result against a batch."))
+
+  (action :spirits-distilling-plant-ops/sign-off-excise-statement
+    (:target :spirits-distilling-plant-ops/ExciseTaxStatement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Plant operator signs off on an excise tax statement for regulatory compliance."))
+
+  (action :spirits-distilling-plant-ops/apply-tax-mark
+    (:target :spirits-distilling-plant-ops/TaxMarkApplication)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Apply a regulatory tax mark to a batch following excise statement approval."))
+
+  (action :spirits-distilling-plant-ops/approve-label
+    (:target :spirits-distilling-plant-ops/LabelApproval)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Approve or reject a product label for a spirits batch."))
+
+  (action :spirits-distilling-plant-ops/dispatch-shipment
+    (:target :spirits-distilling-plant-ops/ShipmentRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Dispatch a completed batch for shipment after all compliance gates are satisfied."))
+
+)
