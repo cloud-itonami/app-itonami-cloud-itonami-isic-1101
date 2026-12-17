@@ -8,14 +8,32 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace applyTaxMark {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    applicationDate: {
-      displayName: 'ApplicationDate';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    classificationCode: {
+      displayName: 'ClassificationCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -41,32 +59,32 @@ export namespace applyTaxMark {
       nullable: false;
       type: 'string';
     };
-    isValid: {
-      displayName: 'IsValid';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
-    };
-    markCode: {
-      displayName: 'MarkCode';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
-    markId: {
-      displayName: 'MarkId';
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    regulatoryBody: {
-      displayName: 'RegulatoryBody';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    statementId: {
-      displayName: 'StatementId';
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -86,10 +104,16 @@ export namespace applyTaxMark {
   };
 
   /**
-   * Apply a regulatory tax mark to a batch following excise statement approval.
+   * Deterministically register a ISIC-1101 concept node from the official codebook.
    */
   export interface Params {
-    readonly applicationDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -99,15 +123,15 @@ export namespace applyTaxMark {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isValid?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly markCode: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly markId: ActionParam.PrimitiveType<'string'>;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly regulatoryBody: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly statementId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,68 +141,71 @@ export namespace applyTaxMark {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Apply a regulatory tax mark to a batch following excise statement approval.
+     * Deterministically register a ISIC-1101 concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: applyTaxMark.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<applyTaxMark.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Apply a regulatory tax mark to a batch following excise statement approval.
+ * Deterministically register a ISIC-1101 concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} applicationDate
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isValid]
- * @param {ActionParam.PrimitiveType<"string">} markCode
- * @param {ActionParam.PrimitiveType<"string">} markId
- * @param {ActionParam.PrimitiveType<"string">} regulatoryBody
- * @param {ActionParam.PrimitiveType<"string">} [statementId]
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface applyTaxMark extends ActionDefinition<applyTaxMark.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'applyTaxMark';
-    description: 'Apply a regulatory tax mark to a batch following excise statement approval.';
-    displayName: 'Apply Tax Mark';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISIC-1101 concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      TaxMarkApplication: {
+      Isic1101ConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: applyTaxMark.ParamsDefinition;
-    rid: 'ri.action.apply-tax-mark';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'apply-tax-mark';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: applyTaxMark.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'applyTaxMark';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'apply-tax-mark';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const applyTaxMark: applyTaxMark = {
-  apiName: 'applyTaxMark',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'apply-tax-mark',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };

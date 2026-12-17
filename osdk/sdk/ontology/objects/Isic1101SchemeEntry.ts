@@ -1,9 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { DistillationBatch } from './DistillationBatch.js';
-import type { TaxMarkApplication } from './TaxMarkApplication.js';
-import type { LabelApproval } from './LabelApproval.js';
+import type { Isic1101ConceptNode } from './Isic1101ConceptNode.js';
+import type { Isic1101Receipt } from './Isic1101Receipt.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { BunruiTaikeiScheme } from './BunruiTaikeiScheme.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,42 +18,49 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ExciseTaxStatement {
+export namespace Isic1101SchemeEntry {
   export type PropertyKeys =
-    | 'ageStatementMonths'
-    | 'batchId'
+    | 'canonicalParentScheme'
+    | 'canonicalTargetId'
+    | 'codebookDigest'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isCompliant'
-    | 'proofAbvPercent'
-    | 'signOffOperator'
-    | 'signOffTimestamp'
-    | 'statementId'
-    | 'taxAmount'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'revisionLabel'
+    | 'schemeCode'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly labelApprovals: LabelApproval.ObjectSet;
-    readonly parentBatch: $SingleLinkAccessor<DistillationBatch>;
-    readonly taxMarks: TaxMarkApplication.ObjectSet;
+    readonly canonicalScheme: $SingleLinkAccessor<BunruiTaikeiScheme>;
+    readonly conceptNodes: Isic1101ConceptNode.ObjectSet;
+    readonly persistenceReceipts: Isic1101Receipt.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AgeStatementMonths'
+     *   display name: 'CanonicalParentScheme'
      */
-    readonly ageStatementMonths: $PropType['integer'] | undefined;
+    readonly canonicalParentScheme: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BatchId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly batchId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CodebookDigest'
+     */
+    readonly codebookDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,39 +88,33 @@ export namespace ExciseTaxStatement {
     /**
      *   property status: active
      *
-     *   display name: 'IsCompliant'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isCompliant: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProofAbvPercent'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly proofAbvPercent: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SignOffOperator'
+     *   display name: 'RevisionLabel'
      */
-    readonly signOffOperator: $PropType['string'] | undefined;
+    readonly revisionLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SignOffTimestamp'
+     *   display name: 'SchemeCode'
      */
-    readonly signOffTimestamp: $PropType['timestamp'] | undefined;
+    readonly schemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StatementId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly statementId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'TaxAmount'
-     */
-    readonly taxAmount: $PropType['double'] | undefined;
+    readonly schemeEntryId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -128,35 +130,35 @@ export namespace ExciseTaxStatement {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ExciseTaxStatement, ExciseTaxStatement.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic1101SchemeEntry, Isic1101SchemeEntry.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ExciseTaxStatement.Props = keyof ExciseTaxStatement.Props,
-  > = $Osdk.Instance<ExciseTaxStatement, OPTIONS, K>;
+    K extends keyof Isic1101SchemeEntry.Props = keyof Isic1101SchemeEntry.Props,
+  > = $Osdk.Instance<Isic1101SchemeEntry, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ExciseTaxStatement.Props = keyof ExciseTaxStatement.Props,
+    K extends keyof Isic1101SchemeEntry.Props = keyof Isic1101SchemeEntry.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ExciseTaxStatement extends $ObjectTypeDefinition {
+export interface Isic1101SchemeEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ExciseTaxStatement';
-  primaryKeyApiName: 'statementId';
+  apiName: 'Isic1101SchemeEntry';
+  primaryKeyApiName: 'schemeEntryId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ExciseTaxStatement.ObjectSet;
-    props: ExciseTaxStatement.Props;
-    linksType: ExciseTaxStatement.Links;
-    strictProps: ExciseTaxStatement.StrictProps;
-    requiredProps: 'statementId';
-    apiName: 'ExciseTaxStatement';
-    description: 'Regulatory excise-tax filing for a distillation batch requiring human sign-off.';
-    displayName: 'Excise Tax Statement';
+    objectSet: Isic1101SchemeEntry.ObjectSet;
+    props: Isic1101SchemeEntry.Props;
+    linksType: Isic1101SchemeEntry.Links;
+    strictProps: Isic1101SchemeEntry.StrictProps;
+    requiredProps: 'schemeEntryId';
+    apiName: 'Isic1101SchemeEntry';
+    description: 'Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISIC-1101).';
+    displayName: 'ISIC-1101 Scheme Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -164,32 +166,39 @@ export interface ExciseTaxStatement extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      labelApprovals: $ObjectMetadata.Link<LabelApproval, true>;
-      parentBatch: $ObjectMetadata.Link<DistillationBatch, false>;
-      taxMarks: $ObjectMetadata.Link<TaxMarkApplication, true>;
+      canonicalScheme: $ObjectMetadata.Link<BunruiTaikeiScheme, false>;
+      conceptNodes: $ObjectMetadata.Link<Isic1101ConceptNode, true>;
+      persistenceReceipts: $ObjectMetadata.Link<Isic1101Receipt, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'statementId';
+    primaryKeyApiName: 'schemeEntryId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AgeStatementMonths'
+       *   display name: 'CanonicalParentScheme'
        */
-      ageStatementMonths: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalParentScheme: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BatchId'
+       *   display name: 'CanonicalTargetId'
        */
-      batchId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CodebookDigest'
+       */
+      codebookDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,39 +226,33 @@ export interface ExciseTaxStatement extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsCompliant'
+       *   display name: 'OntologyVerificationState'
        */
-      isCompliant: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProofAbvPercent'
+       *   display name: 'RepositoryAnchorId'
        */
-      proofAbvPercent: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SignOffOperator'
+       *   display name: 'RevisionLabel'
        */
-      signOffOperator: $PropertyDef<'string', 'nullable', 'single'>;
+      revisionLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SignOffTimestamp'
+       *   display name: 'SchemeCode'
        */
-      signOffTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      schemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StatementId'
+       *   display name: 'SchemeEntryId'
        */
-      statementId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TaxAmount'
-       */
-      taxAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -263,21 +266,21 @@ export interface ExciseTaxStatement extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ExciseTaxStatement';
+    rid: 'ri.Isic1101SchemeEntry';
     status: 'ACTIVE';
-    titleProperty: 'statementId';
+    titleProperty: 'schemeEntryId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ExciseTaxStatement = {
+export const Isic1101SchemeEntry = {
   type: 'object',
-  apiName: 'ExciseTaxStatement',
+  apiName: 'Isic1101SchemeEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'statementId',
+  primaryKeyApiName: 'schemeEntryId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ExciseTaxStatement',
+    rid: 'ri.Isic1101SchemeEntry',
   },
-} satisfies ExciseTaxStatement & { internalDoNotUseMetadata: { rid: string } } as ExciseTaxStatement;
+} satisfies Isic1101SchemeEntry & { internalDoNotUseMetadata: { rid: string } } as Isic1101SchemeEntry;

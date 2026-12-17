@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ExciseTaxStatement } from './ExciseTaxStatement.js';
+import type { Isic1101SchemeEntry } from './Isic1101SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace TaxMarkApplication {
+export namespace Isic1101Receipt {
   export type PropertyKeys =
-    | 'applicationDate'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isValid'
-    | 'markCode'
-    | 'markId'
-    | 'regulatoryBody'
-    | 'statementId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly parentStatement: $SingleLinkAccessor<ExciseTaxStatement>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic1101SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ApplicationDate'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly applicationDate: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,33 +70,39 @@ export namespace TaxMarkApplication {
     /**
      *   property status: active
      *
-     *   display name: 'IsValid'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isValid: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MarkCode'
+     *   display name: 'ReceiptId'
      */
-    readonly markCode: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'MarkId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly markId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegulatoryBody'
+     *   display name: 'RootCid'
      */
-    readonly regulatoryBody: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StatementId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly statementId: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace TaxMarkApplication {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<TaxMarkApplication, TaxMarkApplication.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic1101Receipt, Isic1101Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TaxMarkApplication.Props = keyof TaxMarkApplication.Props,
-  > = $Osdk.Instance<TaxMarkApplication, OPTIONS, K>;
+    K extends keyof Isic1101Receipt.Props = keyof Isic1101Receipt.Props,
+  > = $Osdk.Instance<Isic1101Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TaxMarkApplication.Props = keyof TaxMarkApplication.Props,
+    K extends keyof Isic1101Receipt.Props = keyof Isic1101Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface TaxMarkApplication extends $ObjectTypeDefinition {
+export interface Isic1101Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'TaxMarkApplication';
-  primaryKeyApiName: 'markId';
+  apiName: 'Isic1101Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: TaxMarkApplication.ObjectSet;
-    props: TaxMarkApplication.Props;
-    linksType: TaxMarkApplication.Links;
-    strictProps: TaxMarkApplication.StrictProps;
-    requiredProps: 'markId';
-    apiName: 'TaxMarkApplication';
-    description: 'Application of a regulatory tax mark to a batch for excise compliance.';
-    displayName: 'Tax Mark Application';
+    objectSet: Isic1101Receipt.ObjectSet;
+    props: Isic1101Receipt.Props;
+    linksType: Isic1101Receipt.Links;
+    strictProps: Isic1101Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic1101Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-1101.';
+    displayName: 'ISIC-1101 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,24 @@ export interface TaxMarkApplication extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentStatement: $ObjectMetadata.Link<ExciseTaxStatement, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic1101SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'markId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ApplicationDate'
+       *   display name: 'CanonicalTargetId'
        */
-      applicationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +205,39 @@ export interface TaxMarkApplication extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsValid'
+       *   display name: 'OntologyVerificationState'
        */
-      isValid: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MarkCode'
+       *   display name: 'ReceiptId'
        */
-      markCode: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MarkId'
+       *   display name: 'RepositoryAnchorId'
        */
-      markId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegulatoryBody'
+       *   display name: 'RootCid'
        */
-      regulatoryBody: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StatementId'
+       *   display name: 'SchemeEntryId'
        */
-      statementId: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface TaxMarkApplication extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.TaxMarkApplication';
+    rid: 'ri.Isic1101Receipt';
     status: 'ACTIVE';
-    titleProperty: 'markId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const TaxMarkApplication = {
+export const Isic1101Receipt = {
   type: 'object',
-  apiName: 'TaxMarkApplication',
+  apiName: 'Isic1101Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'markId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.TaxMarkApplication',
+    rid: 'ri.Isic1101Receipt',
   },
-} satisfies TaxMarkApplication & { internalDoNotUseMetadata: { rid: string } } as TaxMarkApplication;
+} satisfies Isic1101Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic1101Receipt;

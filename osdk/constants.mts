@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-1101" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-110-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.spiritsdistillingplantops" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic1101" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic1101" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Spirits Distilling Plant Operations" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for ISIC 1101 spirits distilling plant-operations coordination covering batch lifecycle, quality gates, excise compliance, and governor-gated action workflows." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/spirits-distilling-plant-ops-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-1101 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-1101: cloud-itonami-isic-1101" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic1101ToRepositoryAnchor",
+    "fromObject": "Isic1101SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic1101ToCanonicalParent",
+    "fromObject": "Isic1101SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 9 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-1101-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,37 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "DistillationBatch": "batchId",
-  "QualityCheckRecord": "checkId",
-  "ExciseTaxStatement": "statementId",
-  "TaxMarkApplication": "markId",
-  "LabelApproval": "approvalId",
-  "ShipmentRecord": "shipmentId"
+  "Isic1101SchemeEntry": "schemeEntryId",
+  "Isic1101ConceptNode": "conceptNodeId",
+  "Isic1101CrosswalkEdge": "crosswalkEdgeId",
+  "Isic1101Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "advance-batch-phase": {
-    "objectType": "DistillationBatch",
-    "primaryKey": "batchId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic1101SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "record-quality-check": {
-    "objectType": "QualityCheckRecord",
-    "primaryKey": "checkId"
+  "register-concept-node": {
+    "objectType": "Isic1101ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "sign-off-excise-statement": {
-    "objectType": "ExciseTaxStatement",
-    "primaryKey": "statementId"
-  },
-  "apply-tax-mark": {
-    "objectType": "TaxMarkApplication",
-    "primaryKey": "markId"
-  },
-  "approve-label": {
-    "objectType": "LabelApproval",
-    "primaryKey": "approvalId"
-  },
-  "dispatch-shipment": {
-    "objectType": "ShipmentRecord",
-    "primaryKey": "shipmentId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic1101CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
